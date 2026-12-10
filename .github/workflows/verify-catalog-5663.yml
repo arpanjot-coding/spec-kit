@@ -43,3 +43,9 @@ jobs:
           tests/contract/test_firstparty_bundle_catalog_consistency.py
           tests/specify_cli/workflows/test_command_add.py
           tests/specify_cli/workflows/step/test_command_add.py
+          tests/specify_cli/extensions/test_command_add.py
+          tests/specify_cli/presets/test_command_add.py
+          tests/specify_cli/extensions/test_command_update_discovery.py
+          tests/specify_cli/extensions/test_command_update_transaction.py
+          tests/specify_cli/extensions/test_command_update_artifacts.py
+          tests/specify_cli/extensions/test_command_update.py
