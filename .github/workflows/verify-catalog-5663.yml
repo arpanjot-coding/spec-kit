@@ -1,0 +1,45 @@
+name: Verify catalog compatibility on Linux
+on:
+  push:
+    branches: ["verify/5663-linux"]
+permissions:
+  contents: read
+jobs:
+  catalog-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - run: uv sync --extra test
+      - name: Run catalog and workflow tests
+        run: >-
+          .venv/bin/python -m pytest -q --tb=short
+          tests/specify_cli/extensions/test_command_info.py
+          tests/specify_cli/integrations/test_command_info.py
+          tests/specify_cli/presets/test_command_info.py
+          tests/specify_cli/workflows/test_command_info.py
+          tests/specify_cli/workflows/step/test_command_info.py
+          tests/specify_cli/bundles/test_command_install.py
+          tests/specify_cli/bundles/test_command_info.py
+          tests/specify_cli/bundles/test_command_update.py
+          tests/contract/test_catalog_compatibility.py
+          tests/specify_cli/workflows/test_catalog_versions.py
+          tests/test_installed_info_json.py
+          tests/test_workflow_step_submission.py
+          tests/specify_cli/bundles/test_expansion.py
+          tests/specify_cli/bundles/test_sources.py
+          tests/test_community_preset_validation.py
+          tests/specify_cli/bundles/test_catalog_versions.py
+          tests/specify_cli/extensions/test_catalog_versions.py
+          tests/specify_cli/integrations/test_catalog_versions.py
+          tests/specify_cli/presets/test_catalog_versions.py
+          tests/specify_cli/workflows/step/test_catalog_versions.py
+          tests/contract/test_firstparty_bundle_catalog_consistency.py
+          tests/specify_cli/workflows/test_command_add.py
+          tests/specify_cli/workflows/step/test_command_add.py
